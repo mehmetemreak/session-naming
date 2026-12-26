@@ -1,0 +1,1 @@
+Once a new chat's topic is clear, name it `[Domain] Topic`, with a topic of 2-5 words. Domains: `[Work]`, `[Design]`, `[Code]`, `[System]`, `[Life]`. If none fits, use a concise temporary tag for that chat and tell me in one line. If you have a tool for renaming the chat, use it. If you don't, give me the title to paste.

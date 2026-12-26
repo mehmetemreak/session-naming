@@ -1,6 +1,6 @@
 # session-naming
 
-One naming rule for your AI coding sessions, so the session list stays readable:
+One naming rule for your AI chats and coding sessions, so the list stays readable:
 
 ```
 [Code] Login rate limiter
@@ -8,18 +8,26 @@ One naming rule for your AI coding sessions, so the session list stays readable:
 [System] Backup script
 ```
 
-The rule and its list of domains live in **one file**. A small hook points the agent to it once per session.
+In each app, the rule and its list of domains live in **one place**. In Claude Code and Antigravity, a small hook also points the agent to it once per session.
 
-| | Claude Code | Antigravity |
-| - | - | - |
-| Rule lives in | `~/.claude/CLAUDE.md` | `~/.gemini/config/rules/session-naming.md` |
-| Who renames | You, with the `/rename` line Claude gives you | The agent, when it follows the rule |
-| Installer | Windows, macOS, Linux | Windows (manual steps for macOS and Linux) |
-| Guide | This page | [antigravity/README.md](antigravity/README.md) |
+| | Claude app (chat) | Claude Code | Antigravity |
+| - | - | - | - |
+| Rule lives in | Your instructions in Settings | `~/.claude/CLAUDE.md` | `~/.gemini/config/rules/session-naming.md` |
+| Who renames | Claude | You, with the `/rename` line Claude gives you | The agent |
+| Reminder hook | None | Yes | Yes |
+| Setup | Paste one paragraph | Installer for Windows, macOS, Linux | Installer for Windows, manual steps for macOS and Linux |
 
-The rest of this page covers Claude Code.
+Each app keeps its own copy of the rule. If you use more than one, change your domains in each.
 
-## Install (Claude Code)
+## Claude app
+
+Copy the text in [claude-app/instructions.md](claude-app/instructions.md), swap in your own domains, and add it to your instructions for Claude in Settings. It applies to new chats. Claude can only rename a chat where the app gives it a rename tool, and it may ask you to approve the new title. Otherwise it gives you the title to paste.
+
+## Antigravity
+
+See [antigravity/README.md](antigravity/README.md).
+
+## Claude Code
 
 Download or clone this repo, read the script, then run it with your own domains.
 
@@ -37,7 +45,7 @@ python3 claude-code/install.py --domains "Work,Code,Life"
 
 Leave the option out to get `Work, Design, Code, System, Life`. You should see two `PASS` lines. Then start a new session.
 
-## What it changes
+### What it changes
 
 Everything is in `~/.claude`, or in `CLAUDE_CONFIG_DIR` if you set it.
 
@@ -51,13 +59,13 @@ Everything is in `~/.claude`, or in `CLAUDE_CONFIG_DIR` if you set it.
 
 **To change your domains later**, edit the section in `CLAUDE.md`. The hook has no copy of the list.
 
-## Why doesn't it rename the session by itself?
+### Why doesn't Claude Code rename the session by itself?
 
 A hook can set a title (`sessionTitle`), but it runs before Claude has read your prompt, so a small script can't judge the topic. We found no documented way for Claude to rename its own session mid-chat. So Claude writes the `/rename` line and you run it. See the [hooks reference](https://code.claude.com/docs/en/hooks).
 
 The hook sends nothing over the network. It keeps one empty file per session in your temp folder and clears those older than 30 days.
 
-## Uninstall
+### Uninstall
 
 1. Delete the marked section from `CLAUDE.md`.
 2. Remove the hook entry that mentions `session-naming` from `settings.json`.
@@ -65,8 +73,10 @@ The hook sends nothing over the network. It keeps one empty file per session in 
 
 ## Tested
 
-- **Windows, PowerShell 5.1:** an earlier version of `install.ps1` passed; this one, with `-Domains`, hasn't been run there yet.
-- **Linux:** both installers, including a second run, existing settings and invalid JSON.
+- **Claude app:** Claude renamed a real chat with a rule like this one.
+- **Antigravity on Windows:** in use by the maintainer, and renaming works.
+- **Claude Code on Windows, PowerShell 5.1:** an earlier version of `install.ps1` passed; this one, with `-Domains`, hasn't been run there yet.
+- **Linux:** the Claude Code and Antigravity installers, including a second run, existing settings and invalid JSON.
 - **macOS:** not tested. Reports are welcome.
 
 ## License
