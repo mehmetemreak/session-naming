@@ -19,6 +19,10 @@ In each app, the rule and its list of domains live in **one place**. In Claude C
 
 Each app keeps its own copy of the rule. If you use more than one, change your domains in each.
 
+**Chat drifted to another topic?** Say "retitle". The agent names it again, or in Claude Code gives you a fresh `/rename` line. The rule also tells the agent to keep client, company and private project names out of titles. It's an instruction, not a filter, so check titles that matter.
+
+**Already installed?** The installers never overwrite your rule, so copy the new lines into it yourself.
+
 ## Claude app
 
 Copy the text in [claude-app/instructions.md](claude-app/instructions.md), swap in your own domains, and add it to your instructions for Claude in Settings. It applies to new chats. Claude can only rename a chat where the app gives it a rename tool, and it may ask you to approve the new title. Otherwise it gives you the title to paste.

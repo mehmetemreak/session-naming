@@ -38,6 +38,8 @@ Canonical domains: @TAGS@
 - Pick the closest canonical domain. If none fits, use a concise temporary tag for this session only and flag it in one line.
 - Never edit this file to add or change a tag without my explicit approval.
 - You cannot rename the session yourself. On turn 1, give me the exact line to run, in one sentence: `/rename [Domain] Topic`
+- Never put client, company or private project names in titles.
+- When I say "retitle", give me a fresh `/rename` line based on where the session is now, in the same format.
 <!-- session-naming:end -->
 '@
 $rule = ($rule -replace "`r`n", "`n").Replace('@TAGS@', (($tags | ForEach-Object { '`[' + $_ + ']`' }) -join ', '))
