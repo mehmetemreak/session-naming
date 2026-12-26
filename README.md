@@ -8,7 +8,16 @@ One naming rule for your AI coding sessions, so the session list stays readable:
 [System] Backup script
 ```
 
-The rule lives in **one place**, your global `CLAUDE.md`. A small hook reminds Claude about it once per session, and Claude replies with the exact `/rename [Domain] Topic` line to run.
+The rule and its list of domains live in **one file**. A small hook points the agent to it once per session.
+
+| | Claude Code | Antigravity |
+| - | - | - |
+| Rule lives in | `~/.claude/CLAUDE.md` | `~/.gemini/config/rules/session-naming.md` |
+| Who renames | You, with the `/rename` line Claude gives you | The agent, when it follows the rule |
+| Installer | Windows, macOS, Linux | Windows (manual steps for macOS and Linux) |
+| Guide | This page | [antigravity/README.md](antigravity/README.md) |
+
+The rest of this page covers Claude Code.
 
 ## Install (Claude Code)
 
@@ -53,6 +62,12 @@ The hook sends nothing over the network. It keeps one empty file per session in 
 1. Delete the marked section from `CLAUDE.md`.
 2. Remove the hook entry that mentions `session-naming` from `settings.json`.
 3. Delete `hooks/session-naming.ps1` or `hooks/session-naming.py`.
+
+## Tested
+
+- **Windows, PowerShell 5.1:** an earlier version of `install.ps1` passed; this one, with `-Domains`, hasn't been run there yet.
+- **Linux:** both installers, including a second run, existing settings and invalid JSON.
+- **macOS:** not tested. Reports are welcome.
 
 ## License
 

@@ -1,0 +1,11 @@
+{
+  "auto-rename-nudge": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<SCRIPTS_DIR>\\auto-rename-nudge.ps1\"",
+        "timeout": 10
+      }
+    ]
+  }
+}
