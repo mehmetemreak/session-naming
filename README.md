@@ -67,6 +67,8 @@ Everything is in `~/.claude`, or in `CLAUDE_CONFIG_DIR` if you set it.
 
 A hook can set a title (`sessionTitle`), but it runs before Claude has read your prompt, so a small script can't judge the topic. We found no documented way for Claude to rename its own session mid-chat. So Claude writes the `/rename` line and you run it. See the [hooks reference](https://code.claude.com/docs/en/hooks).
 
+A heavier hook can do it, by asking a second model for a title in the background. If you want that, see [claude-rename](https://github.com/sathwick-p/claude-rename), which came first. This repo stays with a plain reminder: no extra model calls, and you see the title before it's set.
+
 The hook sends nothing over the network. It keeps one empty file per session in your temp folder and clears those older than 30 days.
 
 ### Uninstall
