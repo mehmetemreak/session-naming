@@ -63,6 +63,27 @@ Everything is in `~/.claude`, or in `CLAUDE_CONFIG_DIR` if you set it.
 
 **To change your domains later**, edit the section in `CLAUDE.md`. The hook has no copy of the list.
 
+### Rename your old sessions
+
+`bulk-rename.mjs` gives old Claude Code sessions a `[Domain] Topic` name, using the domains in your `CLAUDE.md`. It needs Node 18 or later and about 385 MB for the Agent SDK, which you can delete afterwards.
+
+```sh
+cd claude-code
+npm install
+node bulk-rename.mjs suggest --named
+node bulk-rename.mjs apply
+```
+
+On Windows, use `npm.cmd` if PowerShell blocks `npm`.
+
+- `suggest` renames nothing. It prints the new titles and saves them to a file where you can edit them, or empty one to skip that session. Without `--named`, it covers only sessions that have no name at all.
+- `apply` renames them. Sessions active in the last 10 minutes are skipped.
+- `undo` puts the old names back, until you run `suggest` again. A session that had no name can't go back to having none.
+
+`suggest` sends the current name and the first and last prompt of each session to Claude Haiku through your own Claude Code login, and counts toward your usage. If you delete the line about client and project names from the rule in `CLAUDE.md`, titles keep project names.
+
+The names are saved in Claude Code's own session files on your computer. Chats and cloud sessions aren't covered. We haven't confirmed that the Claude desktop app's sidebar picks up the new names: after a run on Windows, it still listed some sessions without a tag.
+
 ### Why doesn't Claude Code rename the session by itself?
 
 A hook can set a title (`sessionTitle`), but it runs before Claude has read your prompt, so a small script can't judge the topic. We found no documented way for Claude to rename its own session mid-chat. So Claude writes the `/rename` line and you run it. See the [hooks reference](https://code.claude.com/docs/en/hooks).
@@ -83,6 +104,7 @@ The hook sends nothing over the network. It keeps one empty file per session in 
 - **Antigravity on Windows:** in use by the maintainer, and renaming works.
 - **Claude Code on Windows, PowerShell 5.1:** an earlier version of `install.ps1` passed; this one, with `-Domains`, hasn't been run there yet.
 - **Linux:** the Claude Code and Antigravity installers, including a second run, existing settings and invalid JSON.
+- **Bulk rename on Windows:** `suggest` and `apply` renamed 15 real sessions. `undo` is tested on Linux with made-up sessions only.
 - **macOS:** u/ariello31 on Reddit ran the Antigravity shell script with mock input, and it worked. A full rename and the Claude Code installer are not tested there. Reports are welcome.
 
 ## License
