@@ -10,7 +10,7 @@ One-shot conversation naming for Google Antigravity, with a single source of tru
 **Yes, with one caveat:**
 
 - **Via the agent (supported):** The model can rename the current conversation automatically by calling the local `ConversationService/UpdateConversation` endpoint described in Antigravity's built-in `conversations` skill (`builtin/skills/conversations/SKILL.md`).
-- **Directly from a hook script (not reliable):** In our testing on Windows, `ANTIGRAVITY_LS_ADDRESS` and `ANTIGRAVITY_CSRF_TOKEN` were **not** passed into `PreInvocation` hook subprocesses, so the hook cannot check or rename the title itself. Instead, it injects a single turn-1 `systemMessage` instructing the agent to rename the conversation using `session-naming.md`.
+- **Directly from a hook script (not reliable):** In our testing on Windows, `ANTIGRAVITY_LS_ADDRESS` and `ANTIGRAVITY_CSRF_TOKEN` were **not** passed into `PreInvocation` hook subprocesses, so the hook cannot check or rename the title itself. Instead, it injects a single turn-1 `systemMessage` instructing the agent to rename the conversation using `session-naming.md`. A Reddit user (u/ariello31) found the same two variables missing in the macOS CLI, in both `SessionStart` and `PreInvocation`.
 
 **Docs checked:**
 - Official Antigravity Hooks docs: https://antigravity.google/docs/hooks
@@ -49,9 +49,9 @@ Custom target directories:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -ConfigDir "C:\path\to\config" -ScriptsDir "C:\path\to\scripts"
 ```
 
-### macOS / Linux (manual, untested)
+### macOS / Linux (manual)
 
-`hooks/auto-rename-nudge.sh` is included as a POSIX equivalent (requires `jq`). Copy it to a writable scripts directory, `chmod +x` it, copy `rules/session-naming.md` into `~/.gemini/config/rules/` (replacing `{{DOMAINS}}` with your tags), and merge an entry into `~/.gemini/config/hooks.json` pointing to `auto-rename-nudge.sh`. The script passes a synthetic test on Linux; it has not been run on macOS or inside Antigravity on either system.
+`hooks/auto-rename-nudge.sh` is included as a POSIX equivalent (requires `jq`). Copy it to a writable scripts directory, `chmod +x` it, copy `rules/session-naming.md` into `~/.gemini/config/rules/` (replacing `{{DOMAINS}}` with your tags), and merge an entry into `~/.gemini/config/hooks.json` pointing to `auto-rename-nudge.sh`. The script has passed synthetic tests on macOS (by u/ariello31, with `/bin/sh` and `jq`) and Linux.
 
 ## Change domains
 
@@ -74,4 +74,5 @@ Do not edit `auto-rename-nudge.ps1` or `hooks.json` — the hook reads no domain
 
 - **Tested:** Windows (PowerShell 5.1) in an isolated temporary directory — fresh install, second run (idempotent), existing `hooks.json` preserved with backup, existing edited `session-naming.md` preserved, unparseable `hooks.json` aborted with zero changes, and hook runtime payload behavior.
 - **Also run on Linux, outside Antigravity:** the installer under PowerShell 7 and both hook scripts, with synthetic input.
-- **Not tested:** macOS, or Antigravity itself on Linux.
+- **macOS:** u/ariello31 ran the shell script on its own with mock input, and it worked. Thank you.
+- **Not tested:** a full rename inside Antigravity on macOS or Linux.

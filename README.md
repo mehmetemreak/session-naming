@@ -83,7 +83,7 @@ The hook sends nothing over the network. It keeps one empty file per session in 
 - **Antigravity on Windows:** in use by the maintainer, and renaming works.
 - **Claude Code on Windows, PowerShell 5.1:** an earlier version of `install.ps1` passed; this one, with `-Domains`, hasn't been run there yet.
 - **Linux:** the Claude Code and Antigravity installers, including a second run, existing settings and invalid JSON.
-- **macOS:** not tested. Reports are welcome.
+- **macOS:** u/ariello31 on Reddit ran the Antigravity shell script with mock input, and it worked. A full rename and the Claude Code installer are not tested there. Reports are welcome.
 
 ## License
 

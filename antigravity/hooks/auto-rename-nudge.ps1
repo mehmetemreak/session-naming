@@ -47,7 +47,7 @@ try {
     (@{ conversationId = $payload.conversationId; nudged = $true } | ConvertTo-Json -Compress) | Set-Content -Path $stateFile -Encoding UTF8
 } catch {}
 
-$msg = 'Conversation naming rule: Rename this conversation now via ConversationService/UpdateConversation using the canonical `[Domain] Topic` rules in `session-naming.md` (single source of truth). Skip if it is already titled with a `[Domain] Topic` prefix.'
+$msg = 'Conversation naming rule: Rename this conversation now via ConversationService/UpdateConversation using the canonical `[Domain] Topic` rules in `~/.gemini/config/rules/session-naming.md` (single source of truth). Skip if it is already titled with a `[Domain] Topic` prefix.'
 
 $out = @{
     injectSteps = @(
